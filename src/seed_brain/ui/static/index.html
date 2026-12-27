@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seed Brain — Live Interactive Sandbox Observatory</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot" id="conn-dot"></div>
+      <div>
+        <div class="brand-title">Seed Brain Observatory</div>
+        <div class="brand-sub" id="conn-label">Connecting...</div>
+      </div>
+    </div>
+
+    <div class="topbar-group">
+      <label class="control-label" for="preset-select">Brain</label>
+      <select id="preset-select" class="select-input"></select>
+    </div>
+
+    <div class="topbar-group transport">
+      <button id="btn-play" class="btn btn-primary" title="Play / Pause (Space)">Play</button>
+      <button id="btn-step" class="btn" title="Advance 1 step (.)">Step</button>
+      <button id="btn-reset" class="btn" title="Reset episode (R)">Reset</button>
+      <div class="speed-wrap">
+        <span class="control-label">Speed</span>
+        <input id="speed-slider" type="range" min="0.25" max="4.0" step="0.25" value="1.0" />
+        <span id="speed-val" class="mono-val">1.0x</span>
+      </div>
+    </div>
+
+    <div class="topbar-group">
+      <label class="toggle-chip" title="Use deterministic policy mean vs stochastic sampling">
+        <input id="chk-det" type="checkbox" checked />
+        <span>Deterministic</span>
+      </label>
+      <label class="toggle-chip accent-warn" title="Enable 3-factor online fast plasticity updates live">
+        <input id="chk-learn" type="checkbox" />
+        <span>Live Plasticity</span>
+      </label>
+      <label class="toggle-chip" title="Show vision circles, thrust vectors & ToM targets">
+        <input id="chk-overlays" type="checkbox" checked />
+        <span>Overlays</span>
+      </label>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Control & Perturbation Dock -->
+    <aside class="panel left-dock">
+      <section class="card" id="canvas-tools-card">
+        <div class="card-title">Canvas Tool</div>
+        <div class="tool-grid" id="tool-grid">
+          <button class="tool-btn active" data-tool="move">Move / Drag</button>
+          <button class="tool-btn" data-tool="food">+ Food</button>
+          <button class="tool-btn" data-tool="hazard">+ Hazard</button>
+          <button class="tool-btn" data-tool="obstacle">+ Obstacle</button>
+          <button class="tool-btn" data-tool="noisy_tv">+ Noisy TV</button>
+        </div>
+        <button id="btn-trap" class="btn btn-warn full-width mt-8">Inject Novel Trap</button>
+      </section>
+
+      <section class="card hidden" id="os-controls-card">
+        <div class="card-title">Ubuntu Sandbox Network</div>
+        <div class="btn-stack">
+          <button class="btn os-net-btn active" data-net="allowlist">Allowlist (Real-World)</button>
+          <button class="btn os-net-btn" data-net="open_metered">Open Metered Internet</button>
+          <button class="btn os-net-btn" data-net="offline">Offline (Strict Hermetic)</button>
+        </div>
+        <div class="sub-block">
+          <div class="sub-title"><span>Guardrails &amp; Sleep</span></div>
+          <div class="btn-stack">
+            <button id="btn-os-snap" class="btn">Take Workspace Snapshot</button>
+            <button id="btn-os-rollback" class="btn btn-warn">Rollback Last Snapshot</button>
+            <button id="btn-os-sleep" class="btn">Sleep Skill Compression</button>
+            <button id="btn-os-demo" class="btn">Enable Demo API Mode</button>
+          </div>
+          <div class="meta-line mt-8 mono-val" id="os-sandbox-meta">backend=auto</div>
+        </div>
+      </section>
+
+      <section class="card" id="regime-card">
+        <div class="card-title">World Physics Regime</div>
+        <div class="btn-stack">
+          <button class="btn regime-btn active" data-regime="A">Regime A · Meadow</button>
+          <button class="btn regime-btn" data-regime="B">Regime B · Inverted Ice (180°)</button>
+          <button class="btn regime-btn" data-regime="C">Regime C · Rotated Swapped (90°)</button>
+        </div>
+        <div class="meta-line mt-8" id="regime-meta">drag=0.14 · rot=0°</div>
+      </section>
+
+      <section class="card hidden" id="ablation-card">
+        <div class="card-title">Stage 6 Signal Channel</div>
+        <div class="btn-stack">
+          <button class="btn ablation-btn active" data-mode="full">Full Communication</button>
+          <button class="btn ablation-btn" data-mode="mute">Mute Channel</button>
+          <button class="btn ablation-btn" data-mode="scramble">Scramble Symbols</button>
+          <button class="btn ablation-btn" data-mode="solo">Solo Ablation</button>
+        </div>
+      </section>
+
+      <section class="card" id="legend-card">
+        <div class="card-title">Legend</div>
+        <div class="legend-list">
+          <div><span class="dot c-agent0"></span>Agent 0 &amp; FOV</div>
+          <div><span class="dot c-agent1"></span>Agent 1 (Multi-Agent)</div>
+          <div><span class="dot c-food"></span>Food / Vault Cache</div>
+          <div><span class="dot c-hazard"></span>Hazard / Trap Anomaly</div>
+          <div><span class="dot c-heavy"></span>Heavy / Push Block</div>
+          <div><span class="dot c-noisy"></span>Noisy TV Distractor</div>
+          <div><span class="dot c-obs"></span>Obstacle / Switch / Gate</div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Center Physics Arena Canvas / Ubuntu OS Console -->
+    <section class="arena-wrap">
+      <div class="arena-hud">
+        <div class="hud-pills">
+          <span class="hud-pill">Step <strong id="hud-step">0</strong></span>
+          <span class="hud-pill" id="hud-stage-badge">STAGE6</span>
+          <span class="hud-pill hidden" id="hud-coop-pill">Coop Unlocks <strong id="hud-coop">0</strong></span>
+          <span class="hud-pill hidden" id="hud-puzzle-pill">Puzzle: <strong id="hud-puzzle-state">Switch Locked</strong></span>
+          <span class="hud-pill hidden" id="hud-os-pill">Drive: <strong id="hud-os-drive">OPEN_DISCOVERY</strong></span>
+        </div>
+        <div class="hud-coords mono-val" id="hud-coords">x: —, y: —</div>
+      </div>
+
+      <div class="canvas-stage" id="canvas-stage">
+        <canvas id="arena-canvas"></canvas>
+      </div>
+
+      <div class="os-stage hidden" id="os-stage">
+        <div class="os-bar">
+          <input id="os-goal-input" class="text-input" type="text" placeholder="Describe any Linux/coding task or goal for Seed Brain..." />
+          <button id="btn-os-set-goal" class="btn btn-primary">Set Goal</button>
+        </div>
+        <div class="os-bar">
+          <input id="os-cmd-input" class="text-input mono-val" type="text" placeholder="Manual sandbox command (e.g. ls, python3 --version, uname -a)..." />
+          <button id="btn-os-exec" class="btn">Run Shell</button>
+        </div>
+        <div class="os-files" id="os-files"></div>
+        <div class="os-terminal mono-val" id="os-terminal"></div>
+      </div>
+    </section>
+
+    <!-- Right Brain Internals Inspector -->
+    <aside class="panel right-dock">
+      <div id="agent-cards" class="agent-cards"></div>
+
+      <section class="card">
+        <div class="card-title">Live Event Stream</div>
+        <div id="event-log" class="event-log"></div>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

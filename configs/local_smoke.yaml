@@ -1,0 +1,8 @@
+run_name: local_smoke
+seed: 42
+device: auto
+latent_dim: 64
+hidden_dim: 128
+num_modules: 3
+steps: 20
+snapshot_dir: experiments/local_smoke

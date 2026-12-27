@@ -1,0 +1,52 @@
+run_name: stage7_local
+seed: 42
+sandbox_backend: auto  # auto (uses WSL2 Ubuntu if installed, else isolated temp OS sandbox), wsl2, mock
+wsl_distro: Ubuntu-24.04
+memory_limit_gb: 4
+cpu_cores: 4
+cmd_timeout_s: 15
+max_pids: 256
+network_mode: allowlist  # offline | allowlist | open_metered
+automount_host_drives: false
+
+max_steps_per_task: 18
+eval_tasks_per_domain: 3
+noisy_tv_patience: 2
+uncertainty_snapshot_threshold: 0.55
+
+providers:
+  - name: gemini
+    api_key_env: GEMINI_API_KEY
+    rpm_cooldown_s: 60
+    daily_cooldown_s: 3600
+    timeout_s: 12
+    models:
+      - gemini-4-hydrogen
+      - gemini-3.8-flash
+      - gemini-3.6-flash
+      - gemini-3.5-flash-lite
+      - gemma-4-26b-a4b-it
+      - gemma-4-31b-it
+  - name: nvidia_nim
+    api_key_env: NVIDIA_API_KEY
+    base_url: https://integrate.api.nvidia.com/v1
+    rpm_cooldown_s: 45
+    daily_cooldown_s: 3600
+    timeout_s: 20
+    models:
+      - mistralai/mistral-large-4-1t-a52b
+      - minimaxai/minimax-m3.1-flash
+      - nvidia/nemotron-3-ultra-550b-a55b
+  - name: openrouter
+    api_key_env: OPENROUTER_API_KEY
+    base_url: https://openrouter.ai/api/v1
+    rpm_cooldown_s: 45
+    daily_cooldown_s: 3600
+    timeout_s: 20
+    models:
+      - nvidia/nemotron-3-ultra-550b-a55b:free
+      - nvidia/nemotron-3.5-lightning:free
+      - google/gemma-4-31b-it:free
+      - google/gemma-4-26b-a4b-it:free
+
+snapshot_dir: experiments/stage7_local

@@ -1,0 +1,83 @@
+run_name: stage6_kaggle
+seed: 42
+device: auto
+multi_gpu_mode: brain_per_gpu
+num_agents: 2
+sig_vocab: 6
+world_size: 9.4
+vision_radius: 2.65
+peer_vision_radius: 2.65
+close_sense_radius: 2.25
+num_food: 8
+num_hazards: 2
+num_obstacles: 2
+num_heavy_blocks: 1
+food_energy_gain: 0.25
+food_health_gain: 0.06
+energy_decay_per_step: 0.0046
+heavy_contact_margin: 0.85
+heavy_coop_charge_steps: 1
+max_episode_steps: 1200
+
+num_envs: 16
+rollout_steps: 112
+cycles_per_novel_regime: 40
+cycles_per_shift_regime: 24
+cycles_per_repeat_regime: 14
+return_eval_cycles: 12
+benchmark_cycles: 24
+eval_episodes: 36
+
+d_model: 512
+latent_dim: 512
+num_heads: 8
+num_layers: 3
+comm_dim: 128
+expert_hidden_dim: 2048
+initial_experts: 120
+max_experts: 136
+top_k: 2
+wm_hidden: 384
+
+scale_target_d_model: 512
+scale_target_latent_dim: 512
+scale_target_num_heads: 8
+scale_target_num_layers: 3
+scale_target_comm_dim: 128
+scale_target_expert_hidden_dim: 2048
+scale_target_initial_experts: 120
+scale_target_max_experts: 136
+scale_target_top_k: 2
+scale_target_wm_hidden: 384
+
+growth_warmup_cycles: 10
+growth_cooldown_cycles: 8
+novelty_patience: 2
+error_spike_ratio: 1.18
+protect_mature_age: 14
+
+fast_buffer_capacity: 2048
+reservoir_capacity: 6144
+consolidation_steps_per_cycle: 4
+consolidation_batch_size: 256
+consolidation_policy_coef: 2.2
+consolidation_value_coef: 0.40
+
+lr: 0.00055
+gamma: 0.985
+gae_lambda: 0.95
+ppo_epochs: 4
+minibatch_size: 256
+clip_eps: 0.2
+entropy_coef: 0.012
+comm_entropy_coef: 0.005
+comm_mi_coef: 0.35
+intelligibility_coef: 0.55
+value_coef: 0.20
+wm_coef: 0.35
+entity_pred_coef: 0.25
+peer_pred_coef: 0.35
+pc_lr: 0.20
+hebb_lr: 0.08
+
+snapshot_dir: experiments/stage6_kaggle

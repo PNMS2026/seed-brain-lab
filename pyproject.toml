@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seed-brain"
+version = "0.1.0"
+description = "Developmental continual-learning seed brain research lab (Path A)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pyyaml",
+    "torch",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+ui = ["fastapi", "uvicorn", "httpx"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

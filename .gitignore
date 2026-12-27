@@ -1,0 +1,28 @@
+# Python / venv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Credentials (never commit)
+kaggle.json
+.env
+.env.*
+!.env.example
+
+# Outputs / checkpoints / Kaggle staging
+experiments/
+kaggle/.staging/
+*.pt
+*.pth
+*.ckpt
+*.tar.gz
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
