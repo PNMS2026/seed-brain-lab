@@ -4,15 +4,15 @@
 
 ### Modular Continual-Learning, World-Modeling & Sparse Growth Research Framework
 
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Live%20Sandbox%20UI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Kaggle GPU](https://img.shields.io/badge/Kaggle-T4%20x2%20Sync-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white)](https://www.kaggle.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](./LICENSE)
+[![Python 3.11+](./assets/badges/python.svg)](https://www.python.org/)
+[![PyTorch](./assets/badges/pytorch.svg)](https://pytorch.org/)
+[![FastAPI](./assets/badges/fastapi.svg)](https://fastapi.tiangolo.com/)
+[![Kaggle GPU](./assets/badges/kaggle.svg)](https://www.kaggle.com/)
+[![License: MIT](./assets/badges/license-mit.svg)](./LICENSE)
 
-[![GitHub Stars](https://img.shields.io/github/stars/PNMS2026/seed-brain-lab?style=flat-square)](https://github.com/PNMS2026/seed-brain-lab/stargazers)
-[![GitHub Issues](https://img.shields.io/github/issues/PNMS2026/seed-brain-lab?style=flat-square)](https://github.com/PNMS2026/seed-brain-lab/issues)
-[![Last Commit](https://img.shields.io/github/last-commit/PNMS2026/seed-brain-lab?style=flat-square)](https://github.com/PNMS2026/seed-brain-lab/commits/main)
+[![GitHub Stars](https://badgen.net/github/stars/PNMS2026/seed-brain-lab?icon=github&color=blue)](https://github.com/PNMS2026/seed-brain-lab/stargazers)
+[![GitHub Issues](https://badgen.net/github/open-issues/PNMS2026/seed-brain-lab?icon=github&color=orange)](https://github.com/PNMS2026/seed-brain-lab/issues)
+[![Last Commit](https://badgen.net/github/last-commit/PNMS2026/seed-brain-lab?icon=github&color=green)](https://github.com/PNMS2026/seed-brain-lab/commits/main)
 
 **Progressive Stages 0–7 • Portable Brain Snapshots • Anti-Forgetting Memory • Live WebSocket Sandbox • Multi-Provider LLM Router**
 
